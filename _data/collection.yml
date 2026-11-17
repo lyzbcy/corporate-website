@@ -66,12 +66,31 @@ items:
         url: https://lyzbcy.github.io/corporate-website/assets/downloads/crm-frontend-delivery-skill.zip?v=1.1.0
         icon: fas fa-download
 
-  - id: mystery-crystal
-    placeholder: true
+  - id: skill-003
+    "no": NO.003
+    name: 企微文档检索交付技能书
+    en: WeCom Doc Retrieval Delivery Skill
     figure: crystal
     shelf: 1
-    plaque_name: "???"
-    plaque_sub: 待入库
+    plaque_name: 企微文档检索交付技能书
+    plaque_sub: "NO.003 · 脱敏入库"
+    collected: 2026-11-17
+    origin: 企微文档检索能力需求（PC 跨端交付）
+    category: 开发 Skill · 跨端交付
+    rarity: ★★★★☆
+    storage: _archive/skills/doc-retrieval-delivery
+    story:
+      - 一件从完整走完「评审→契约对齐→开发→提测→灰度→hotfix→上线」的跨端需求里炼出来的技能书。PC 弹二维码，手机企微选文档，PC 轮询回显，发送时只传 docJobId、正文不过前端。一个月里授权链接方案被推翻五次，一次联调白屏把根子追到「三方契约从未一起拍板」。
+      - 书里保留的是踩出来的契约：JSAPI 微盘字段是 fileId 不是 docid、JSAPI 根本不返回文件名要交给 ww-open-data 渲染、文档省略的路径前缀实测必带、本地缓存键必须带企业+成员后缀。再配上三套流程：契约一次性拍板、灰度反馈逐条落档案、AI 全量实现加人工对照手写。
+      - 脱敏去掉真实人名、内网地址、凭据与需求单号；保留组件与字段语义，下载后按接入地图映射到同类工程，先对契约再写代码。
+    actions:
+      - label: 查看藏品全貌
+        url: https://github.com/lyzbcy/corporate-website/tree/main/_archive/skills/doc-retrieval-delivery
+        icon: fab fa-github
+        primary: true
+      - label: 下载 Skill v1.0.0
+        url: https://lyzbcy.github.io/corporate-website/assets/downloads/doc-retrieval-delivery-skill.zip?v=1.0.0
+        icon: fas fa-download
 
   - id: mystery-crate
     placeholder: true
