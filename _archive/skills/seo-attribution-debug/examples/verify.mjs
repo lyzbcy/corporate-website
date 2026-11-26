@@ -1,0 +1,13 @@
+﻿import assert from 'node:assert/strict';
+import { attributedChatUrl } from './attribution.mjs';
+const base = 'https://chat.example.test/session?group=demo';
+const landing = 'https://landing.example.test/?fromPlatform=bing&q=%E6%B5%8B%E8%AF%95%20%26%20%2B&k=demo%2Bword&msclkid=fixture-only&group=wrong';
+const p = new URL(attributedChatUrl(base, landing)).searchParams;
+assert.equal(p.get('q'), '测试 & +');
+assert.equal(p.get('k'), 'demo+word');
+assert.equal(p.get('msclkid'), 'fixture-only');
+assert.equal(p.get('group'), 'demo');
+assert.equal(attributedChatUrl(base, 'https://landing.example.test/?fromPlatform=other&q=x'), base);
+assert.equal(attributedChatUrl(base, 'https://landing.example.test/'), base);
+assert.equal(new URL(attributedChatUrl(base, 'https://landing.example.test/?fromPlatform=bing&k=x')).searchParams.has('msclkid'), false);
+console.log('PASS: seven isolated assertions');

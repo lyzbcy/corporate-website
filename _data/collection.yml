@@ -92,6 +92,32 @@ items:
         url: https://lyzbcy.github.io/corporate-website/assets/downloads/doc-retrieval-delivery-skill.zip?v=1.0.0
         icon: fas fa-download
 
+  - id: skill-004
+    "no": NO.004
+    name: SEO 广告归因手册
+    en: SEO Attribution Debug Skill
+    figure: grimoire
+    shelf: 2
+    plaque_name: SEO 广告归因手册
+    plaque_sub: "NO.004 · 排查与交付"
+    collected: 2026-11-26
+    origin: 静态广告落地页归因排障
+    category: 工程 Skill · 联调与交付
+    rarity: 稀有
+    storage: _archive/skills/seo-attribution-debug
+    story:
+      - 从一次广告咨询参数丢失的排查中，整理出广告点击、落地页、咨询入口和后台回读的证据链。
+      - 收录独立重写的地址构造示例与离线验证，覆盖中文、特殊字符、点击标识和其他渠道，兼顾源码与上线文件差异核对。
+      - 下载包仅含通用方法、虚构地址和合成测试数据，可在同类项目中按第三方契约适配。
+    actions:
+      - label: 查看藏品全貌
+        url: https://github.com/lyzbcy/corporate-website/tree/main/_archive/skills/seo-attribution-debug
+        icon: fab fa-github
+        primary: true
+      - label: 下载 Skill v1.0.0
+        url: https://lyzbcy.github.io/corporate-website/assets/downloads/seo-attribution-debug-skill.zip?v=1.0.0
+        icon: fas fa-download
+
   - id: mystery-crate
     placeholder: true
     figure: crate
