@@ -5,14 +5,14 @@
       <div>
         <span class="studio-eyebrow">THE FLAGSHIP / 主推产品</span>
         <h2 id="center-title">捞鱼软件中心</h2>
-        <p class="center-feature-lead">好工具，从这里开始。</p>
-        <p class="center-feature-desc">把散落在各处的软件、创作工具和学习入口，收进一个桌面工作台。发现、下载、打开，少找一步，多做一点。</p>
+        <p class="center-feature-lead">在一个窗口里安装、更新和打开工具。</p>
+        <p class="center-feature-desc">先在网页上挑选需要的工具，也可以下载桌面客户端，集中管理已安装的软件。</p>
         <div class="studio-actions">
           <a class="studio-button primary" href="{{ site.data.software.center.downloadUrl }}">下载软件中心 <span aria-hidden="true">↗</span></a>
           {% assign center_project = site.portfolio | where: 'product_id', 'center' | first %}
           <a class="studio-text-link" href="#p-{{ center_project.caption.title | slugify }}" data-toggle="modal" data-target="#p-{{ center_project.caption.title | slugify }}">了解这个产品 <span aria-hidden="true">→</span></a>
         </div>
-        <p class="center-platforms">Windows · macOS（Apple 芯片 / Intel）</p>
+        <p class="center-platforms">Windows x64 · macOS（Apple 芯片 / Intel） · <a href="{{ site.data.software.center.releaseUrl }}">GitHub 发行页 ↗</a></p>
       </div>
       <div class="center-constellation" aria-label="软件中心里的部分工具">
         <div class="center-orbit-label">LAOYU SOFTWARE CENTER</div>
@@ -35,25 +35,26 @@
 </section>
 <section id="software-library" class="studio-library" aria-labelledby="library-title">
   <div class="container">
-    <div class="library-heading"><div><span class="studio-eyebrow">BUILT FOR EVERYDAY / 产品库</span><h2 id="library-title">总有一个，刚好用得上。</h2></div><p>{{ library.size }} 个软件与工具入口<br>为效率、创作与好奇心而做</p></div>
+    <div class="library-heading"><div><span class="studio-eyebrow">BUILT FOR EVERYDAY / 产品库</span><h2 id="library-title">捞鱼软件与工具</h2></div><p>{{ library.size }} 个软件与工具入口<br>目录更新于 {{ site.data.software.updated }}</p></div>
     <div class="library-controls" hidden>
       <div class="library-filters" role="group" aria-label="按用途筛选产品">
         <button type="button" data-category="all" aria-pressed="true">全部</button>
         {% assign categories = library | map: 'category' | uniq %}
         {% for category in categories %}<button type="button" data-category="{{ category }}" aria-pressed="false">{{ category }}</button>{% endfor %}
       </div>
-      <label class="library-search"><span class="sr-only">搜索软件与工具</span><input type="search" id="library-search" placeholder="搜索软件、用途…" autocomplete="off"></label>
+      <label class="library-search"><span class="sr-only">搜索软件与工具</span><input type="search" id="library-search" placeholder="搜索名称、用途或系统" autocomplete="off"></label>
     </div>
     <p class="library-count" role="status" aria-live="polite">共 {{ library.size }} 个工具</p>
     <div class="studio-product-grid">
       {% for product in library %}
-      <article class="studio-product" data-category="{{ product.category }}" data-search="{{ product.name | append: ' ' | append: product.summary | append: ' ' | append: product.category | escape }}">
+      <article id="tool-{{ product.id }}" class="studio-product" data-category="{{ product.category }}" data-search="{{ product.name | append: ' ' | append: product.summary | append: ' ' | append: product.category | append: ' ' | append: product.platform | escape }}">
         <div class="studio-product-top">
           {% if product.iconImage %}<img src="{{ site.baseurl }}/{{ product.iconImage }}" alt="" width="52" height="52" loading="lazy">{% else %}<span class="product-monogram" aria-hidden="true">{{ product.name | slice: 0, 1 }}</span>{% endif %}
           <span class="product-stage">{{ product.stage }}</span>
         </div>
-        <h3>{{ product.name }}</h3><p>{{ product.summary }}</p>
-        <div class="studio-product-bottom"><span>{{ product.category }}</span><a href="{{ product.siteUrl }}">{% if product.kind == 'web' %}在线体验{% elsif product.kind == 'skill' %}查看指南{% else %}了解产品{% endif %}<span class="sr-only">：{{ product.name }}</span> <span aria-hidden="true">↗</span></a></div>
+        <h3>{{ product.name }}</h3><small>{{ product.platform }}</small><p>{{ product.summary }}</p>
+        <div class="studio-product-bottom">{% assign file = site.portfolio | where: 'product_id', product.id | first %}
+          {% if file %}<a href="{{ site.baseurl }}{{ file.url }}">作品档案</a>{% else %}<span>{{ product.category }}</span>{% endif %}<a href="{{ product.siteUrl }}">{% if product.kind == 'web' %}在线体验{% elsif product.kind == 'skill' %}查看指南{% else %}了解产品{% endif %}<span class="sr-only">：{{ product.name }}</span> <span aria-hidden="true">↗</span></a></div>
       </article>
       {% endfor %}
     </div>

@@ -1,5 +1,12 @@
 ---
 ---
+<!doctype html>
+<html lang="zh-CN">
+{% include head.html %}
+<body>
+<main class="container portfolio-modal py-4" style="max-width:920px;overflow-wrap:anywhere">
+  <a href="{{ site.baseurl }}/#software-library">← 捞鱼工作室</a>
+  <article class="modal-body" data-project-fragment>
 <header class="project-modal-header">
   <div class="project-modal-title">
     {% if page.tags %}
@@ -53,3 +60,8 @@
   <i class="fas fa-times"></i>
   {% if site.locale %}{{ site.data.sitetext[site.locale].portfolio.closebutton | default: "关闭项目" }}{% else %}{{ site.data.sitetext.portfolio.closebutton | default: "关闭项目" }}{% endif %}
 </button>
+
+  </article>
+</main>
+<style>main [data-dismiss=modal]{display:none}main .project-hero-image{max-height:390px;object-fit:contain}main img,main iframe{max-width:100%}main .project-content{line-height:1.85}</style>
+</body></html>

@@ -12,7 +12,9 @@
 
   function prepareFragment(html) {
     var template = document.createElement('template');
-    template.innerHTML = html;
+    var page = new DOMParser().parseFromString(html, 'text/html');
+    var fragment = page.querySelector('[data-project-fragment]');
+    template.innerHTML = fragment ? fragment.innerHTML : page.body.innerHTML;
 
     template.content.querySelectorAll('img').forEach(function (image) {
       image.loading = 'lazy';

@@ -1,0 +1,19 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# 捞鱼工作室
+
+> 捞鱼（lyzbcy）开发的工具、游戏和 Agent Skills。产品入口按捞鱼软件中心的公开目录整理。
+
+- [捞鱼工作室](https://lyzbcy.github.io/corporate-website/)
+- [捞鱼的个人主页](https://lyzbcy.github.io/)
+- [捞鱼妙妙工具](https://lyzbcy.top/)
+- [捞鱼软件中心下载（Windows 和 macOS）]({{ site.data.software.center.downloadUrl }})
+- [作品档案](https://lyzbcy.github.io/corporate-website/projects/)
+
+## 产品目录
+
+{% for item in site.data.software.products -%}
+- [{{ item.name }}]({{ item.siteUrl }}) · {{ item.platform }} · {{ item.stage }}。{{ item.summary }}
+{% endfor %}
