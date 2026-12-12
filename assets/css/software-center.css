@@ -100,3 +100,12 @@ header.studio-hero .container{border:0;padding:155px 15px 105px;text-align:left}
  .studio-product>p{margin-bottom:12px}
  .center-feature,.studio-library{padding:65px 0}
 }
+
+#mainNav .navbar-brand{color:#e5ff36}
+#mainNav .navbar-toggler{background:#e5ff36;color:#0b0c1e}
+#mainNav .navbar-nav .nav-item .nav-link:hover{color:#e5ff36}
+@media(max-width:420px){
+ #portfolio .portfolio-grid-container{grid-template-columns:minmax(0,1fr);padding-inline:0}
+ #portfolio .portfolio-item{min-width:0}
+ .studio-hero .container{overflow-wrap:anywhere}
+}
