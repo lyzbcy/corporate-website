@@ -1,6 +1,6 @@
 // =============================================================
-// 藏品库（/collection/）—— 2D 货架陈列 + 悬停聚光 + 藏品详情弹窗
-// 数据：_data/collection.yml；藏品图标：_includes/vault/*.svg
+// 藏品库（/collection/）—— 2D 货架陈列 + 悬停聚光
+// 数据：_data/collection.yml；藏品图标：Font Awesome
 // =============================================================
 
 $vault-gold: #D4AF37;
@@ -50,14 +50,6 @@ $vault-gold-light: #F0D98C;
     color: #fff;
     font: 800 clamp(2.2rem, 5vw, 3.4rem)/1.1 "Outfit", sans-serif;
     letter-spacing: -.03em;
-  }
-
-  p {
-    max-width: 560px;
-    margin: 0 auto;
-    color: #a89f8c;
-    font-size: .98rem;
-    line-height: 1.8;
   }
 }
 
@@ -117,16 +109,8 @@ $vault-gold-light: #F0D98C;
   padding: 0 4px;
   border: 0;
   background: none;
-  cursor: pointer;
   transform: translateY(0);
   transition: transform .38s cubic-bezier(.22, 1.2, .36, 1);
-  -webkit-tap-highlight-color: transparent;
-
-  &:focus-visible {
-    outline: 2px solid $vault-gold;
-    outline-offset: 6px;
-    border-radius: 8px;
-  }
 }
 
 .vault-halo {
@@ -147,10 +131,13 @@ $vault-gold-light: #F0D98C;
   z-index: 1;
   display: block;
 
-  svg {
-    display: block;
+  .fas {
+    display: grid;
+    width: 128px;
     height: 128px;
-    width: auto;
+    place-items: center;
+    color: $vault-gold-light;
+    font-size: 68px;
     filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .5));
     transition: transform .38s cubic-bezier(.22, 1.2, .36, 1), filter .38s;
   }
@@ -167,24 +154,11 @@ $vault-gold-light: #F0D98C;
   border-radius: 8px;
   background: linear-gradient(180deg, #201c12, #171410);
   transition: border-color .35s, box-shadow .35s;
-
-  b {
-    display: block;
-    color: #e8e4d8;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .5px;
-    white-space: nowrap;
-  }
-
-  i {
-    display: block;
-    margin-top: 3px;
-    color: #9a8c5a;
-    font-size: 10px;
-    font-style: normal;
-    letter-spacing: 2px;
-  }
+  color: #e8e4d8;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  white-space: nowrap;
 }
 
 // 悬停时飘起的金尘
@@ -208,11 +182,10 @@ $vault-gold-light: #F0D98C;
   }
 }
 
-.vault-item:hover,
-.vault-item.is-hover {
+.vault-item:hover {
   transform: translateY(-12px);
 
-  .vault-figure svg {
+  .vault-figure .fas {
     transform: scale(1.07);
     filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .55)) drop-shadow(0 0 22px rgba(212, 175, 55, .4));
   }
@@ -223,7 +196,7 @@ $vault-gold-light: #F0D98C;
     border-color: rgba(212, 175, 55, .65);
     box-shadow: 0 6px 18px -6px rgba(212, 175, 55, .35);
 
-    b { color: #fff; }
+    color: #fff;
   }
 
   .vault-dust i { animation: vault-float 2.4s ease-in-out infinite; }
@@ -271,232 +244,6 @@ $vault-gold-light: #F0D98C;
   }
 }
 
-// 「待入库」占位展品
-.vault-item.is-placeholder {
-  cursor: help;
-
-  .vault-figure svg {
-    opacity: .55;
-    filter: saturate(.35) drop-shadow(0 10px 12px rgba(0, 0, 0, .5));
-  }
-
-  .vault-plaque {
-    border-style: dashed;
-    border-color: rgba(140, 150, 170, .3);
-    background: linear-gradient(180deg, #181a1f, #121317);
-
-    b { color: #8d93a0; }
-    i { color: #5f6570; }
-  }
-
-  &:hover {
-    transform: translateY(-6px);
-
-    .vault-figure svg {
-      filter: saturate(.5) drop-shadow(0 10px 14px rgba(90, 120, 180, .25));
-      transform: scale(1.03);
-    }
-  }
-}
-
-.vault-item.is-shake { animation: vault-shake .45s; }
-
-@keyframes vault-shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  50% { transform: translateX(4px); }
-  75% { transform: translateX(-3px); }
-}
-
-.vault-note {
-  margin-top: 40px;
-  color: #6f6a5c;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-align: center;
-
-  i { margin-right: 6px; color: $vault-gold; }
-}
-
-// ---------- 详情弹窗 ----------
-
-.vault-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-
-  &[hidden] { display: none; }
-}
-
-.vault-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(8, 8, 10, .72);
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  transition: opacity .35s;
-}
-
-.vault-card {
-  position: relative;
-  width: min(600px, 94vw);
-  max-height: 88vh;
-  overflow: auto;
-  padding: 34px 36px 30px;
-  border: 1px solid rgba(212, 175, 55, .4);
-  border-radius: 18px;
-  background: linear-gradient(180deg, #1d1a12 0%, #15130e 100%);
-  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .8);
-  opacity: 0;
-  transform: translateY(28px) scale(.95);
-  transition: opacity .4s, transform .45s cubic-bezier(.2, .9, .3, 1.15);
-
-  // 展签金边角
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    border: 2px solid rgba(212, 175, 55, .55);
-  }
-
-  &::before { top: 10px; left: 10px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
-  &::after { bottom: 10px; right: 10px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
-}
-
-.vault-modal.open {
-  .vault-overlay { opacity: 1; }
-  .vault-card { opacity: 1; transform: none; }
-}
-
-.vault-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(212, 175, 55, .35);
-  border-radius: 50%;
-  color: $vault-gold;
-  font-size: 15px;
-  background: rgba(212, 175, 55, .08);
-  cursor: pointer;
-  transition: .3s;
-
-  &:hover { background: rgba(212, 175, 55, .22); transform: rotate(90deg); }
-}
-
-.vault-m-kicker {
-  color: $vault-gold;
-  font-size: 11px;
-  letter-spacing: 3px;
-
-  b { font-size: 12px; }
-}
-
-.vault-m-title {
-  margin: 8px 0 2px;
-  color: #fff;
-  font: 700 28px/1.25 "Outfit", sans-serif;
-}
-
-.vault-m-en {
-  margin: 0 0 22px;
-  color: #8f8b7e;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.vault-m-body {
-  display: grid;
-  grid-template-columns: 168px 1fr;
-  gap: 26px;
-  align-items: start;
-}
-
-.vault-m-figure {
-  padding: 18px 10px;
-  border: 1px solid rgba(212, 175, 55, .25);
-  border-radius: 14px;
-  text-align: center;
-  background: radial-gradient(120px 90px at 50% 70%, rgba(212, 175, 55, .12), transparent 75%), #131108;
-
-  svg { height: 118px; width: auto; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .5)); }
-}
-
-.vault-meta {
-  margin: 0;
-
-  div {
-    display: flex;
-    gap: 12px;
-    padding: 7px 0;
-    border-bottom: 1px dashed rgba(212, 175, 55, .15);
-    font-size: 13px;
-
-    &:last-child { border-bottom: 0; }
-  }
-
-  dt { flex: 0 0 64px; color: #8f8b7e; letter-spacing: 1px; }
-  dd { margin: 0; color: #e8e4d8; }
-  dd .rar { color: $vault-gold; letter-spacing: 2px; }
-}
-
-.vault-m-story {
-  margin-top: 22px;
-
-  p {
-    margin: 0 0 12px;
-    color: #c9c5ba;
-    font-size: 14px;
-    line-height: 1.85;
-  }
-}
-
-.vault-m-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.vault-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 999px;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.vault-btn-gold {
-  color: #191405;
-  font-weight: 600;
-  background: linear-gradient(135deg, $vault-gold-light, #b8942e);
-
-  &:hover { filter: brightness(1.1); transform: translateY(-1px); color: #191405; }
-}
-
-.vault-btn-ghost {
-  border: 1px solid rgba(212, 175, 55, .4);
-  color: $vault-gold;
-  background: none;
-
-  &:hover { background: rgba(212, 175, 55, .1); color: $vault-gold-light; }
-}
-
 // ---------- 移动端 ----------
 
 @media (max-width: 720px) {
@@ -511,7 +258,7 @@ $vault-gold-light: #F0D98C;
     padding-bottom: 6px;
   }
 
-  .vault-figure svg { height: 96px; }
+  .vault-figure .fas { height: 96px; }
 
   .vault-m-body { grid-template-columns: 1fr; }
   .vault-m-figure { max-width: 200px; margin: 0 auto; }

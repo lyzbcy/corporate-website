@@ -1,133 +1,14 @@
-# 藏品库数据 —— 捞鱼工作室收藏陈列
-#
-# 新增藏品的步骤（详见 AGENTS.md「藏品库」节）：
-#   1. 在 items 里加一条记录（id 不与现有重复；shelf 指定放第几层货架）
-#   2. figure 对应 _includes/vault/ 下的一个 SVG 文件名（不含扩展名）
-#      ——新藏品优先复用现有 figure；自制新 figure 时注意 SVG 内渐变 id 全页唯一
-#   3. placeholder: true 的是「待入库」占位展品，点击只会有摇晃动画，不弹详情
-#
-# 字段说明：
-#   no          藏品编号（展示用）
-#   plaque_name / plaque_sub   货架下方铭牌的两行文字
-#   collected   入库日期
-#   rarity      稀有度（展示用星级）
-#   storage     存档位置（仓库内路径）
-#   story       详情弹窗正文，一段一条
-#   actions     详情弹窗按钮组，icon 用 Font Awesome 类名
-
+# 公开货架展示数据，维护约定见 AGENTS.md。
 items:
-  - id: skill-001
-    "no": NO.001
-    name: 官网开发技能书
-    en: Official Site Dev Skill
-    figure: grimoire
+  - name: 纸飞机
+    icon: fa-paper-plane
     shelf: 1
-    plaque_name: 官网开发技能书
-    plaque_sub: "NO.001 · 已入库"
-    collected: 2026-09-03
-    origin: 官网 Banner 宣传更新项目
-    category: 开发 Skill · 工程方法
-    rarity: ★★★☆☆
-    storage: _archive/skills/官网PC端开发skill
-    story:
-      - 一件从「一天上线」的项目里炼出来的技能书。那天傍晚接到需求：首页第一屏换宣传 Banner、更新办公地址，第二天上线。官网是纯静态多页站 + 运行时 i18n，改起来不难，难的是不漏——中英两份语言包、JSON-LD、地图坐标、?v= 缓存版本号，任何一处漏掉都会变成线上事故。
-      - 于是把所有的坑固化成三层结构：渐进式披露的文档（改什么读什么）、变更文件数据库（打包照单核对）、上线 DoD（缺一不可）。CR 环节还请了一个没有上下文的子代理来挑刺，抓出两个阻断项。
-      - 第二天准时上线，零遗漏。这件藏品的意义在于提醒：小需求靠流程兜底，不靠记性。
-    actions:
-      - label: 查看藏品全貌
-        url: https://github.com/lyzbcy/corporate-website/tree/main/_archive/skills/%E5%AE%98%E7%BD%91PC%E7%AB%AF%E5%BC%80%E5%8F%91skill
-        icon: fab fa-github
-        primary: true
-
-  - id: skill-002
-    "no": NO.002
-    name: CRM 前端联调技能书
-    en: CRM Frontend Delivery Skill
-    figure: crm-grimoire
+  - name: 调色盘
+    icon: fa-palette
     shelf: 1
-    plaque_name: CRM 前端联调技能书
-    plaque_sub: "NO.002 · 脱敏入库"
-    collected: 2026-11-05
-    origin: CRM 双端开发与灰度回归
-    category: 开发 Skill · 联调与交付
-    rarity: ★★★★☆
-    storage: _archive/skills/crm-frontend-delivery
-    story:
-      - 这本技能书来自一段从需求理解、双端开发走到灰度回归的协作经历。查重、客户阶段、员工状态和任务配置，既要能用，也要知道哪些结果真正被验证过。
-      - 多层弹窗分清草稿与保存，异步校验对应当前输入，状态失败保留确认值；交付时再核实际构建，而不是把代码推送当成上线。这些判断从真实问题中整理出来，也保留了越界改动需要精确撤回的教训。
-      - 1.1版保留QV目录映射、微盛组件接入、五个模块的字段和实施手册，并带接入配置、项目初始化脚本、回归CSV和可运行的异步状态样例。下载后先映射新工程，再生成本地实施资料和逐项回归，不用从一页原则重新猜怎么做。
-      - 脱敏去掉的是客户数据、内网地址和凭据；保留可复用工程能力。包内样例使用虚构数据，不是公司源码，也不代替目标项目的真实接口与权限验证。
-    actions:
-      - label: 查看藏品全貌
-        url: https://github.com/lyzbcy/corporate-website/tree/main/_archive/skills/crm-frontend-delivery
-        icon: fab fa-github
-        primary: true
-      - label: 下载 Skill v1.1.0
-        url: https://lyzbcy.github.io/corporate-website/assets/downloads/crm-frontend-delivery-skill.zip?v=1.1.0
-        icon: fas fa-download
-
-  - id: skill-003
-    "no": NO.003
-    name: 企微文档检索交付技能书
-    en: WeCom Doc Retrieval Delivery Skill
-    figure: crystal
+  - name: 书签
+    icon: fa-bookmark
     shelf: 1
-    plaque_name: 企微文档检索交付技能书
-    plaque_sub: "NO.003 · 脱敏入库"
-    collected: 2026-11-17
-    origin: 企微文档检索能力需求（PC 跨端交付）
-    category: 开发 Skill · 跨端交付
-    rarity: ★★★★☆
-    storage: _archive/skills/doc-retrieval-delivery
-    story:
-      - 一件从完整走完「评审→契约对齐→开发→提测→灰度→hotfix→上线」的跨端需求里炼出来的技能书。PC 弹二维码，手机企微选文档，PC 轮询回显，发送时只传 docJobId、正文不过前端。一个月里授权链接方案被推翻五次，一次联调白屏把根子追到「三方契约从未一起拍板」。
-      - 书里保留的是踩出来的契约：JSAPI 微盘字段是 fileId 不是 docid、JSAPI 根本不返回文件名要交给 ww-open-data 渲染、文档省略的路径前缀实测必带、本地缓存键必须带企业+成员后缀。再配上三套流程：契约一次性拍板、灰度反馈逐条落档案、AI 全量实现加人工对照手写。
-      - 脱敏去掉真实人名、内网地址、凭据与需求单号；保留组件与字段语义，下载后按接入地图映射到同类工程，先对契约再写代码。
-    actions:
-      - label: 查看藏品全貌
-        url: https://github.com/lyzbcy/corporate-website/tree/main/_archive/skills/doc-retrieval-delivery
-        icon: fab fa-github
-        primary: true
-      - label: 下载 Skill v1.0.0
-        url: https://lyzbcy.github.io/corporate-website/assets/downloads/doc-retrieval-delivery-skill.zip?v=1.0.0
-        icon: fas fa-download
-
-  - id: skill-004
-    "no": NO.004
-    name: SEO 广告归因手册
-    en: SEO Attribution Debug Skill
-    figure: grimoire
+  - name: 指南针
+    icon: fa-compass
     shelf: 2
-    plaque_name: SEO 广告归因手册
-    plaque_sub: "NO.004 · 排查与交付"
-    collected: 2026-11-26
-    origin: 静态广告落地页归因排障
-    category: 工程 Skill · 联调与交付
-    rarity: 稀有
-    storage: _archive/skills/seo-attribution-debug
-    story:
-      - 从一次广告咨询参数丢失的排查中，整理出广告点击、落地页、咨询入口和后台回读的证据链。
-      - 收录独立重写的地址构造示例与离线验证，覆盖中文、特殊字符、点击标识和其他渠道，兼顾源码与上线文件差异核对。
-      - 下载包仅含通用方法、虚构地址和合成测试数据，可在同类项目中按第三方契约适配。
-    actions:
-      - label: 查看藏品全貌
-        url: https://github.com/lyzbcy/corporate-website/tree/main/_archive/skills/seo-attribution-debug
-        icon: fab fa-github
-        primary: true
-      - label: 下载 Skill v1.0.0
-        url: https://lyzbcy.github.io/corporate-website/assets/downloads/seo-attribution-debug-skill.zip?v=1.0.0
-        icon: fas fa-download
-
-  - id: mystery-crate
-    placeholder: true
-    figure: crate
-    shelf: 2
-    plaque_name: "???"
-    plaque_sub: 待入库
-
-  - id: mystery-orb
-    placeholder: true
-    figure: orb
-    shelf: 2
-    plaque_name: "???"
-    plaque_sub: 待入库
