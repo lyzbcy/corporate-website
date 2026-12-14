@@ -102,6 +102,8 @@ $vault-gold-light: #F0D98C;
 }
 
 .vault-item {
+  &, &:hover, &:focus { text-decoration: none; }
+  &:focus-visible { outline: 2px solid $vault-gold-light; outline-offset: 4px; }
   position: relative;
   display: flex;
   flex-direction: column;
@@ -182,7 +184,7 @@ $vault-gold-light: #F0D98C;
   }
 }
 
-.vault-item:hover {
+.vault-item:focus-visible, .vault-item:hover {
   transform: translateY(-12px);
 
   .vault-figure .fas {
@@ -252,13 +254,14 @@ $vault-gold-light: #F0D98C;
   .vault-wall { padding: 36px 16px 30px; }
 
   .vault-items {
-    justify-content: flex-start;
-    gap: 28px;
-    overflow-x: auto;
-    padding-bottom: 6px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0;
   }
 
-  .vault-figure .fas { height: 96px; }
+  .vault-figure .fas { height: 96px; width: 92px; font-size: 46px; }
+  .vault-plaque { min-width: 0; padding: 7px 5px; font-size: 12px; white-space: normal; }
 
   .vault-m-body { grid-template-columns: 1fr; }
   .vault-m-figure { max-width: 200px; margin: 0 auto; }

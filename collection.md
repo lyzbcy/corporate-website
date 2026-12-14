@@ -9,6 +9,7 @@ permalink: /collection/
   <header class="vault-hero">
     <span class="vault-kicker">THE COLLECTOR'S VAULT</span>
     <h1>藏品库</h1>
+    <p>点击藏品，在 GitHub 查看对应的 Skill。需要私库访问权限。</p>
   </header>
 
   <div class="vault-wall" id="vaultWall">
@@ -19,12 +20,12 @@ permalink: /collection/
     <div class="vault-shelf">
       <div class="vault-items">
         {% for item in shelf_items %}
-        <div class="vault-item">
+        <a class="vault-item" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">
           <span class="vault-halo" aria-hidden="true"></span>
           <span class="vault-figure" aria-hidden="true"><i class="fas {{ item.icon | escape }}"></i></span>
-          <span class="vault-plaque">{{ item.name | escape }}</span>
+          <span class="vault-plaque">{{ item.name | escape }} <i class="fas fa-external-link-alt" aria-hidden="true"></i></span>
           <span class="vault-dust" aria-hidden="true"><i></i><i></i><i></i></span>
-        </div>
+        </a>
         {% endfor %}
       </div>
       <div class="vault-board"></div>

@@ -1,14 +1,17 @@
-# 公开货架展示数据，维护约定见 AGENTS.md。
 items:
-  - name: 纸飞机
-    icon: fa-paper-plane
+  - name: 双语官网开发
+    icon: fa-laptop-code
     shelf: 1
-  - name: 调色盘
-    icon: fa-palette
+    url: https://github.com/lyzbcy/personal-study-vault/blob/main/_archive/skills/%E5%AE%98%E7%BD%91PC%E7%AB%AF%E5%BC%80%E5%8F%91skill/SKILL.md
+  - name: CRM 前端联调
+    icon: fa-address-book
     shelf: 1
-  - name: 书签
-    icon: fa-bookmark
-    shelf: 1
-  - name: 指南针
-    icon: fa-compass
+    url: https://github.com/lyzbcy/personal-study-vault/blob/main/_archive/skills/crm-frontend-delivery/SKILL.md
+  - name: 文档检索与问答
+    icon: fa-file-alt
     shelf: 2
+    url: https://github.com/lyzbcy/personal-study-vault/blob/main/_archive/skills/doc-retrieval-delivery/SKILL.md
+  - name: 广告归因排查
+    icon: fa-chart-line
+    shelf: 2
+    url: https://github.com/lyzbcy/personal-study-vault/blob/main/_archive/skills/seo-attribution-debug/SKILL.md
