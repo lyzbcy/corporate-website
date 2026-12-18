@@ -15,7 +15,3 @@ items:
     icon: fa-chart-line
     shelf: 2
     url: https://github.com/lyzbcy/personal-study-vault/blob/main/_archive/skills/seo-attribution-debug/SKILL.md
-  - name: 弹窗交互练习
-    icon: fa-window-restore
-    shelf: 2
-    url: https://github.com/lyzbcy/personal-study-vault/blob/main/_archive/skills/dialog-interactions/SKILL.md
